@@ -591,19 +591,19 @@ html.capture body{cursor:none}
     <div class="repo" data-a="fade" data-t="80,700">36 extractors</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">#1 of 36 extractors. <em>11.9 ms per page.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">#1 of 36 extractors. <em>12.1 ms per page.</em></h2>
   <div class="s2-body">
     <div class="heroes">
       <div class="hero card me" data-a="rise" data-t="700,800">
-        <div class="hv"><span class="num" data-count="0.9705" data-dec="4" data-ct="700,1300">0.9705</span></div>
+        <div class="hv"><span class="num" data-count="0.9713" data-dec="4" data-ct="700,1300">0.9713</span></div>
         <div class="hk"><span>F1</span><i>#1 of 36</i></div>
       </div>
       <div class="hero card" data-a="rise" data-t="840,800">
-        <div class="hv"><span class="num" data-count="0.9823" data-dec="4" data-ct="840,1300">0.9823</span></div>
-        <div class="hk"><span>Recall</span><i>#2 of 36</i></div>
+        <div class="hv"><span class="num" data-count="0.9821" data-dec="4" data-ct="840,1300">0.9821</span></div>
+        <div class="hk"><span>Recall</span><i>#2 (F1 &ge; 0.90)</i></div>
       </div>
       <div class="hero card" data-a="rise" data-t="980,800">
-        <div class="hv"><span class="num" data-count="84" data-ct="980,1300">84</span><small>pages/sec</small></div>
+        <div class="hv"><span class="num" data-count="82" data-ct="980,1300">82</span><small>pages/sec</small></div>
         <div class="hk"><span>Throughput</span><i>1 CPU core</i></div>
       </div>
     </div>
@@ -613,7 +613,7 @@ html.capture body{cursor:none}
       <div class="bars" id="c-f1"></div>
     </figure>
   </div>
-  <p class="foot" data-a="fade" data-t="1900,800"><b>Method.</b> Markdown links unwrapped to match Scrapinghub plain-text ground truth. Raw Markdown F1: <span class="num">0.9172</span>.</p>
+  <p class="foot" data-a="fade" data-t="1900,800"><b>Method.</b> Markdown links unwrapped to match Scrapinghub plain-text ground truth. Raw Markdown F1: <span class="num">0.9174</span>.</p>
 </section>
 
 <!-- 03 TRACK 2 -->
@@ -633,8 +633,8 @@ html.capture body{cursor:none}
     </figure>
     <aside class="strip">
       <div class="fact card" data-a="rise" data-t="1100,800">
-        <div class="fv"><span class="num" data-count="2.40" data-dec="2" data-ct="1100,1200">2.40</span><small>s p95</small></div>
-        <p><span class="num hi">5.7x to 28x</span> lower p95 than all 7 competitors.</p>
+        <div class="fv"><span class="num" data-count="2.40" data-dec="2" data-ct="1100,1200">2.40</span><small>s p95 (OK)</small></div>
+        <p><span class="num hi">5.7x to 28x</span> lower OK p95 than all 7 competitors (all-867 p50: <span class="num hi">467 ms</span>).</p>
       </div>
       <div class="fact card" data-a="rise" data-t="1300,800">
         <div class="fv"><span class="num" data-count="3020" data-sep="1" data-ct="1300,1200">3,020</span><small>chars median output</small></div>
@@ -842,7 +842,7 @@ html.capture body{cursor:none}
     <span>github.com/chrisblaschke/ax0s-web-retrieval</span>
     <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </a>
-  <p class="verify" data-a="fade" data-t="2000,700"><span><b class="num">235</b> unit tests.</span> <span><b class="num">7/7</b> network jail checks.</span> <span>All <b class="num">3</b> benchmark scripts and raw JSONLs committed.</span></p>
+  <p class="verify" data-a="fade" data-t="2000,700"><span><b class="num">985</b> unit tests.</span> <span><b class="num">7/7</b> network jail checks.</span> <span>All <b class="num">3</b> benchmark scripts and raw JSONLs committed.</span></p>
 </section>
 
 </main>
@@ -914,7 +914,7 @@ const F1 = {
   min: 0.93, max: 0.98, dec: 4, ticks: [0.93, 0.94, 0.95, 0.96, 0.97, 0.98], tl: v => v.toFixed(2),
   brk: true, rng: 'Axis starts at 0.93', d0: 900, step: 95, dur: 1000,
   rows: [
-    { n: 'ax0s-web-retrieval', tag: '$0', v: 0.9705, k: 'me', b: '#1' },
+    { n: 'ax0s-web-retrieval', tag: '$0', v: 0.9713, k: 'me', b: '#1' },
     { n: 'AutoExtract', tag: 'paid ML', v: 0.9700, k: 'paid' },
     { n: 'rs_trafilatura', tag: 'Rust', v: 0.9700 },
     { n: 'go_trafilatura', tag: 'Go', v: 0.9597 },
