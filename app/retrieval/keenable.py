@@ -24,7 +24,7 @@ import time
 from typing import NamedTuple
 from urllib.parse import urlsplit
 
-import httpx
+import httpx2 as httpx
 
 from . import content, routing
 from .cache import Cache

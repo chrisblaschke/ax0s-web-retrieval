@@ -16,7 +16,7 @@ import socket
 from contextlib import suppress
 from urllib.parse import urldefrag, urlsplit
 
-import httpx
+import httpx2 as httpx
 from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 

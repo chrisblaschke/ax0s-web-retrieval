@@ -5,7 +5,7 @@ import json
 import time
 from dataclasses import replace
 
-import httpx
+import httpx2 as httpx
 import pytest
 
 from retrieval import content, sources

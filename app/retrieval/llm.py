@@ -5,7 +5,7 @@ import json
 import logging
 from collections import Counter
 
-import httpx
+import httpx2 as httpx
 
 from .config import Settings
 

@@ -5,7 +5,7 @@ import hashlib
 import threading
 from dataclasses import replace
 
-import httpx
+import httpx2 as httpx
 import pytest
 
 from retrieval import config, keenable, service

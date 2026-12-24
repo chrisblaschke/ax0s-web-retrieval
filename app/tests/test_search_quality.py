@@ -1,7 +1,7 @@
 """A live search returning HTTP 200 can still be broken."""
 import asyncio
 
-import httpx
+import httpx2 as httpx
 import pytest
 
 from retrieval.config import Settings

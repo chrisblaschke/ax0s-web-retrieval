@@ -171,7 +171,7 @@ class Guard:
 def fixed_read(url: str) -> dict:
     """The page helper of our earlier Artificial Analysis style runs: plain httpx, Trafilatura, 40,000 characters.
     Unlike then, every redirect is checked, because agents may now read any address."""
-    import httpx
+    import httpx2 as httpx
     import trafilatura
 
     def public_only(request) -> None:

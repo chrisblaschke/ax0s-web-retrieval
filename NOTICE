@@ -49,7 +49,7 @@ All direct Python dependencies of `app/` use permissive licenses, or MPL-2.0 for
 - fastapi (MIT)
 - fastmcp (Apache-2.0)
 - html-to-markdown (MIT)
-- httpx (BSD-3-Clause)
+- httpx2 (BSD-3-Clause)
 - pypdfium2 (Apache-2.0 / BSD-3-Clause; bundled PDFium under BSD-3-Clause)
 - scrapling (BSD-3-Clause)
 - trafilatura (Apache-2.0)

@@ -9,7 +9,7 @@ import posixpath
 import re
 from urllib.parse import parse_qsl, unquote, unquote_plus, urlsplit
 
-import httpx
+import httpx2 as httpx
 from ddgs import DDGS
 from ddgs.engines import ENGINES
 from ddgs.exceptions import RatelimitException, TimeoutException

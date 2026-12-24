@@ -15,7 +15,7 @@ import sys
 import time
 from collections import Counter, deque
 
-import httpx
+import httpx2 as httpx
 
 from . import content, extract, feeds, multihop, routing, scholar, sources, wiki
 from .cache import Cache, SingleFlight
@@ -142,6 +142,8 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
         self.flight = SingleFlight()
         self.large = asyncio.Lock()  # one body over LARGE_BODY is parsed at a time
         self.fetcher = Fetcher(s, self.cache)
+        # httpx2, not httpx: httpx 0.28 loses a pooled connection for good when a request is cancelled at the wrong moment,
+        # so after hours of cancelled searches every slot was stuck and all searches failed.
         self.internal = httpx.AsyncClient(trust_env=False, limits=httpx.Limits(max_connections=32))
         self.searxng = SearXNG(s, self.internal)
         self.keenable = KeenableSearch(s, self.cache)

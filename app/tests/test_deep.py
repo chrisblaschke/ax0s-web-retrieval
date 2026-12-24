@@ -95,7 +95,7 @@ def test_a_redirect_cannot_leave_the_allowed_sites(tmp_path):
 
 
 def test_another_keys_answers_are_not_reused(tmp_path):
-    import httpx
+    import httpx2 as httpx
     from retrieval.cache import Cache
     from retrieval.keenable import KeenableSearch
 

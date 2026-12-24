@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 from unittest.mock import AsyncMock
 
-import httpx
+import httpx2 as httpx
 import pytest
 
 from retrieval import content, content_detection, server, service_read
