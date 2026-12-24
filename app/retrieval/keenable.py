@@ -437,11 +437,7 @@ class KeenableSearch:
     def __init__(self, s: Settings, cache: Cache | None = None):
         self.s = s
         self.cache = cache
-        self.client = httpx.AsyncClient(
-            proxy=s.egress_proxy or None,
-            trust_env=False,
-            limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=60.0),
-        )
+        self.client = self._connect()
         key = (s.keenable_api_key or "").strip()
         self.key = _Pool(key) if key else None
         # Without a key the public pool is the only one. With one, using it is a setting.
@@ -462,6 +458,13 @@ class KeenableSearch:
                 "quota_remaining": shown.remaining, "quota_reset_at": shown.reset_at,
                 "key_out_of_credits": self.out_of_credits, "credits_remaining": self.credits_remaining,
                 "cooldown_s": math.ceil(self.resumes_in)}
+
+    def _connect(self) -> httpx.AsyncClient:
+        return httpx.AsyncClient(
+            proxy=self.s.egress_proxy or None,
+            trust_env=False,
+            limits=httpx.Limits(max_connections=32, max_keepalive_connections=16, keepalive_expiry=60.0),
+        )
 
     async def close(self):
         await self.client.aclose()
@@ -533,10 +536,10 @@ class KeenableSearch:
                     dispatched.set()
                 self.dispatches["retry" if attempt else purpose] += 1
                 self.by_pool["key" if api_key else "public"] += 1
-                status, sent_at = "error", time.monotonic()
+                status, sent_at, client = "error", time.monotonic(), self.client
                 try:
                     # If the resend is slow too, replies are late rather than lost, so wait for it.
-                    r = await self.client.post(url, json=payload, headers=headers, timeout=timeout * 2 if timed_out else timeout)
+                    r = await client.post(url, json=payload, headers=headers, timeout=timeout * 2 if timed_out else timeout)
                     status, self.last_reply = str(r.status_code), time.monotonic()
                 except asyncio.CancelledError:
                     status = "cancelled"
@@ -544,6 +547,11 @@ class KeenableSearch:
                 except httpx.HTTPError as e:
                     timed_out = isinstance(e, httpx.TimeoutException)
                     status = "timeout" if timed_out else "http_error"
+                    if isinstance(e, httpx.PoolTimeout) and client is self.client:
+                        # httpx2 never frees a connection that fails or is cancelled while TLS starts inside the proxy.
+                        # Once those fill the pool nothing can be sent, so start a new one. Requests still running on
+                        # the old one finish there.
+                        self.client = self._connect()
                     # Three or more unanswered, and nothing heard since: Keenable is down, not this reply lost.
                     down = self.last_reply <= sent_at and self.dispatches.total() - self.statuses.total() >= 3
                     if timed_out and purpose == "primary" and not attempt and not down:

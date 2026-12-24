@@ -624,3 +624,36 @@ def test_half_an_emoji_from_keenable_cannot_reach_a_reply_or_the_cache():
     item = json.loads(r'{"url": "https://example.com/a", "title": "Cut \ud83d", "snippet": "A long snippet cut \ud83d", "published_at": "\ud83d"}')
     rows = ks._parse_items([item], focus_obj="cut", excerpts=True, excerpt_chars=2200, seen_keys=set())
     assert rows and json.dumps(rows, ensure_ascii=False).encode()
+
+
+def test_connections_stuck_in_the_proxy_are_replaced():
+    async def run():
+        seen, stall = 0, True
+
+        async def proxy(reader, writer):
+            nonlocal seen
+            await reader.readuntil(b"\r\n\r\n")
+            seen += 1
+            writer.write(b"HTTP/1.1 200 OK\r\n\r\n")
+            if stall:  # tunnel open, TLS never answered
+                await reader.read()
+                await asyncio.sleep(5)
+            writer.close()
+
+        server = await asyncio.start_server(proxy, "127.0.0.1", 0)
+        port = server.sockets[0].getsockname()[1]
+        engine = keenable.KeenableSearch(Settings(egress_proxy=f"http://127.0.0.1:{port}"))
+        url = "https://keenable.example/search"
+        calls = [asyncio.create_task(engine.client.post(url, timeout=5)) for _ in range(32)]
+        while seen < 32:
+            await asyncio.sleep(0.01)
+        for call in calls:
+            call.cancel()
+        await asyncio.gather(*calls, return_exceptions=True)
+        stall = False
+        await engine._post_once(url, {}, {}, api_key="", timeout=0.3)
+        await engine._post_once(url, {}, {}, api_key="", timeout=0.3)
+        server.close()
+        return seen
+
+    assert asyncio.run(run()) > 32
