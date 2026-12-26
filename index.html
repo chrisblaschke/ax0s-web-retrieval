@@ -310,6 +310,8 @@ code{font:inherit}
 .vs em{font:500 14.5px/1 var(--sans);font-style:normal;color:var(--fg3);margin-left:8px}
 .vs .b .num{font:400 32px/1 var(--mono);letter-spacing:-.045em;color:var(--fg2)}
 .vs .b::before{content:"vs";font:400 26px/1 var(--serif);color:var(--fg3);margin-right:12px}
+.vs.peer .b::before{content:none}
+.vs.peer .b .num{font:500 62px/1 var(--mono);letter-spacing:-.055em;color:var(--fg)}
 .vs.two .a .num{font-size:46px}
 .vs.two .b .num{font-size:27px}
 .vs.two{gap:18px 40px;padding-bottom:22px}
@@ -522,6 +524,7 @@ html.capture body{cursor:none}
 .portrait .vs small{font-size:11px}
 .portrait .vs em{font-size:9px;margin-left:2px}
 .portrait .vs .b .num,.portrait .vs.two .b .num{font-size:12.5px}
+.portrait .vs.peer .b .num{font-size:22px}
 .portrait .vs .b{flex-wrap:wrap;gap:3px 5px}
 .portrait .vs .b::before{font-size:13px;margin-right:1px}
 .portrait .vs.two{gap:4px 12px;padding-bottom:9px}
@@ -690,7 +693,7 @@ html.capture body{cursor:none}
   <h2 class="hl" data-a="words" data-t="220">High precision. <em>659 questions skipped.</em></h2>
   <div class="pillars">
     <article class="pillar card p1" data-a="rise" data-t="650,800">
-      <header><span class="pn">01</span><h3>Support when correct</h3><span class="rank">#1 of 11</span></header>
+      <header><span class="pn">01</span><h3>Support when correct</h3><span class="rank">#1 on these two</span></header>
       <div class="duo">
         <div class="stat ok">
           <div class="sv"><span class="num" data-count="100.0" data-dec="1" data-ct="800,1300">100.0</span><small>%</small></div>
@@ -792,7 +795,7 @@ html.capture body{cursor:none}
     <article class="cell card" data-a="rise" data-t="950,800">
       <div class="rule" data-a="rule" data-t="950,1000"></div>
       <header><span class="pn">03</span><h3>Correct and supported with Keenable · Dec 22</h3></header>
-      <div class="vs"><div class="a"><span class="num" data-count="62.5" data-dec="1" data-ct="1100,1100">62.5</span><small>%</small><em>BrowseComp</em></div><div class="b"><span class="num">74.3%</span><em>DeepSearchQA</em></div></div>
+      <div class="vs peer"><div class="a"><span class="num" data-count="62.5" data-dec="1" data-ct="1100,1100">62.5</span><small>%</small><em>BrowseComp</em></div><div class="b"><span class="num" data-count="74.3" data-dec="1" data-ct="1100,1100">74.3</span><small>%</small><em>DeepSearchQA</em></div></div>
       <p>FRAMES scored <span class="num hi">66.4%</span>. DeepSearchQA gives partial credit using F1, so the overall scores include partial answers.</p>
     </article>
     <article class="cell card" data-a="rise" data-t="1100,800">
@@ -1151,6 +1154,11 @@ function buildArch(el, portrait) {
     wire('d', `M1430 ${ay} H1524`, '1650,450', 'main');
     wire('A', `M785 ${ay} H835 V132 H880`, '1250,600');
     wire('B', `M785 ${ay} H835 V404 H880`, '1250,600');
+    wire('e', 'M1180 100 H1524', '1650,700');
+    arrow(1524, 100, 'r', '2150,400');
+    const se = svgEl('g', { class: 'pub', 'data-a': 'fade', 'data-t': '1900,700' }, svg);
+    svgEl('text', { x: 1536, y: 97 }, se).textContent = 'SEARCH ENGINES';
+    svgEl('text', { x: 1536, y: 114 }, se).textContent = 'SearXNG, direct';
     wire('g1', `M385 ${ay + 44} V392`, '1900,500');
     wire('g2', `M1370 ${ay + 44} V372`, '2000,500');
     arrow(280, ay, 'r', '950,400'); arrow(575, ay, 'r', '1150,400'); arrow(1200, ay, 'r', '1700,400'); arrow(1524, ay, 'r', '2000,400');
@@ -1182,6 +1190,10 @@ function buildArch(el, portrait) {
     wire('d', `M${axm} 390 V412`, '1650,450', 'main');
     wire('A', `M${axm} 268 H160`, '1250,600');
     wire('B', `M${axm} 268 H190`, '1250,600');
+    wire('e', 'M40 314 V412', '1650,700');
+    arrow(40, 412, 'd', '2150,400');
+    const se = svgEl('g', { class: 'pub', 'data-a': 'fade', 'data-t': '1900,700' }, svg);
+    svgEl('text', { x: 8, y: 427 }, se).textContent = 'SEARCH ENGINES';
     arrow(axm, 66, 'd', '950,400'); arrow(axm, 156, 'd', '1150,400'); arrow(axm, 344, 'd', '1700,400'); arrow(axm, 412, 'd', '2000,400');
     svgEl('text', { x: axm + 10, y: 54, class: 'el', 'data-a': 'fade', 'data-t': '900,600' }, svg).textContent = 'HTTP /v1/* or MCP /mcp';
     node({ x: 115, y: 0, w: 120, h: 34, title: 'AI agent', t: '450,700' });
@@ -1201,6 +1213,7 @@ function buildArch(el, portrait) {
   const segs = [
     { w: 'a', a: 0.00, b: 0.13 }, { w: 'b', a: 0.15, b: 0.25 },
     { w: 'A', a: 0.27, b: 0.60, bounce: true }, { w: 'B', a: 0.30, b: 0.63, bounce: true },
+    { w: 'e', a: 0.42, b: 0.60 },
     { w: 'c', a: 0.64, b: 0.86 }, { w: 'd', a: 0.88, b: 1.00 },
   ];
   [0, 0.5].forEach(off => segs.forEach(s => {
