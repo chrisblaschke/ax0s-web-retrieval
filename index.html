@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffefa">
-<title>ax0s-web-retrieval. Web retrieval for agents. $0 per 1,000.</title>
-<meta name="description" content="Self-hosted web search, reading, and extraction for AI agents. Three public benchmarks, built in 8.3 hours of agent work, MIT License.">
+<title>ax0s-web-retrieval. Self-hosted web retrieval for agents.</title>
+<meta name="description" content="Self-hosted web search, reading, and extraction for AI agents. No API keys required by default. Dated benchmarks, tradeoffs, and setup.">
 <link rel="canonical" href="https://chrisblaschke.github.io/ax0s-web-retrieval/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chrisblaschke.github.io/ax0s-web-retrieval/">
-<meta property="og:title" content="Web retrieval for AI agents. $0 per 1,000 requests.">
-<meta property="og:description" content="Open source. Self-hosted. Built in 8.3 hours of agent work.">
+<meta property="og:title" content="Self-hosted web retrieval for AI agents.">
+<meta property="og:description" content="Search, read, and extract over HTTP or MCP. No search or scraping API fees by default.">
 <meta property="og:image" content="https://chrisblaschke.github.io/ax0s-web-retrieval/social.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1350">
@@ -150,7 +150,7 @@ code{font:inherit}
 
 /* ---------- 02 track 1 ---------- */
 .s2-body{flex:1;min-height:0;margin:42px 0 22px;display:grid;grid-template-columns:480px 1fr;gap:24px}
-.s2 .bars{--rh:71px;margin-top:14px}
+.s2 .bars{--rh:89px;margin-top:14px}
 .heroes{display:grid;grid-template-rows:repeat(3,1fr);gap:16px}
 .hero{padding:0 32px;display:flex;flex-direction:column;justify-content:center}
 .hv{display:flex;align-items:baseline;gap:14px}
@@ -339,6 +339,7 @@ code{font:inherit}
 .gh .arr{width:14px;height:14px}
 .verify{position:relative;margin-top:auto;margin-bottom:30px;font:400 16px/1.5 var(--sans);color:var(--ink-inverse-muted)}
 .verify span{white-space:nowrap}
+.verify a{color:var(--ink-inverse-secondary);text-underline-offset:3px}
 .verify span+span{margin-left:14px;padding-left:16px;border-left:1px solid var(--hairline-dark)}
 .verify b{color:var(--ink-inverse-secondary);font-weight:500;font-size:.92em}
 
@@ -409,7 +410,7 @@ html.capture body{cursor:none}
 .portrait .pills span{font-size:13px}
 
 .portrait .s2-body{margin:18px 0 0;display:flex;flex-direction:column;gap:8px}
-.portrait .s2 .bars{--rh:31px;margin-top:6px}
+.portrait .s2 .bars{--rh:48px;margin-top:6px}
 .portrait .heroes{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:6px}
 .portrait .hero{padding:10px 10px 10px;justify-content:flex-start}
 .portrait .hv{flex-direction:column;align-items:flex-start;gap:6px;min-height:22px;position:relative}
@@ -508,7 +509,7 @@ html.capture body{cursor:none}
 .portrait .glist li{padding:5px 0 0 15px;font-size:10.5px;line-height:1.35}
 .portrait .glist.ok li::before{left:1px;top:9px;width:7px;height:4px;border-width:1.4px}
 .portrait .glist.no li::before,.portrait .glist.no li::after{left:0;top:12px;width:9px;height:1.3px}
-.portrait .credit{padding-top:8px;font-size:10px;line-height:1.4}
+.portrait .credit{padding-top:6px;font-size:10px;line-height:1.4}
 
 .portrait .grid4{margin-top:14px;display:flex;flex-direction:column;gap:7px}
 .portrait .cell .rule{top:25px}
@@ -537,9 +538,9 @@ html.capture body{cursor:none}
 .portrait .term-bar{height:28px;padding:0 11px;gap:7px;font-size:10.5px}
 .portrait .term-bar::before{width:6px;height:6px}
 .portrait .term-bar span{font-size:8.5px;padding:1px 6px;border-radius:3px}
-.portrait .term pre{padding:13px 11px 14px;font-size:8.8px;line-height:1.9;letter-spacing:-.02em}
+.portrait .term pre{padding:13px 11px 14px;font-size:8.35px;line-height:1.9;letter-spacing:-.02em}
 .portrait .term pre b{margin-right:2px}
-.portrait .gh{margin-top:18px;min-height:46px;padding:0 16px 0 14px;gap:9px;font-size:13.5px;border-radius:var(--radius-sm);justify-content:center}
+.portrait .gh{margin-top:18px;min-height:46px;padding:0 16px 0 14px;gap:8px;font-size:12px;border-radius:var(--radius-sm);justify-content:center}
 .portrait .gh svg{width:17px;height:17px}
 .portrait .gh .arr{width:10px;height:10px}
 .portrait .verify{margin-bottom:20px;font-size:11.5px;line-height:1.7;max-width:330px}
@@ -575,74 +576,79 @@ html.capture body{cursor:none}
 
 </svg></div>
   </div>
-  <h1 class="hl hl-xl" data-a="words" data-t="900">Web retrieval for agents. <br><em>$0 per 1,000.</em></h1>
-  <p class="sub" data-a="rise" data-t="1500,900">Self-hosted search, reading, and extraction. No LLM inside the gateway. No headless browser by default.</p>
+  <h1 class="hl hl-xl" data-a="words" data-t="900">Web retrieval for agents. <br><em>On your own host.</em></h1>
+  <p class="sub" data-a="rise" data-t="1500,900">Search, read, and extract over HTTP or MCP. No API keys, LLM, or browser required by default.</p>
   <ul class="pills card" data-a="rise" data-t="1650,800">
-    <li data-a="fade" data-t="1750,800"><b class="num" data-count="3" data-ct="1750,900">3</b><span>public benchmarks</span></li>
-    <li data-a="fade" data-t="1870,800"><b class="num" data-count="8.3" data-dec="1" data-ct="1870,900">8.3</b><span>hours of agent work</span></li>
-    <li data-a="fade" data-t="1990,800"><b class="num">MIT</b><span>License</span></li>
+    <li data-a="fade" data-t="1750,800"><b class="num">$0</b><span>search and scraping API fees by default</span></li>
+    <li data-a="fade" data-t="1870,800"><b class="num">3</b><span>tools</span></li>
+    <li data-a="fade" data-t="1990,800"><b class="num">MIT</b><span>gateway license</span></li>
   </ul>
 </section>
 
 <!-- 02 TRACK 1 -->
 <section class="slide s2" data-id="track-1-extraction" aria-label="Track 1, article extraction">
   <header class="top">
-    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 01</b> / SCRAPINGHUB ARTICLE EXTRACTION (181 PAGES)</div>
-    <div class="repo" data-a="fade" data-t="80,700">36 extractors</div>
+    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 01</b> / SCRAPINGHUB · 181 ARTICLES · DEC 21, 2026</div>
+    <div class="repo" data-a="fade" data-t="80,700">35 extractors</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">#1 of 36 extractors. <em>12.1 ms per page.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">#1 of 35 on F1. <em>Too close to call.</em></h2>
   <div class="s2-body">
     <div class="heroes">
       <div class="hero card me" data-a="rise" data-t="700,800">
-        <div class="hv"><span class="num" data-count="0.9713" data-dec="4" data-ct="700,1300">0.9713</span></div>
-        <div class="hk"><span>F1</span><i>#1 of 36</i></div>
+        <div class="hv"><span class="num" data-count="0.9715" data-dec="4" data-ct="700,1300">0.9715</span></div>
+        <div class="hk"><span>Plain-text F1</span><i>#1 of 35</i></div>
       </div>
       <div class="hero card" data-a="rise" data-t="840,800">
         <div class="hv"><span class="num" data-count="0.9821" data-dec="4" data-ct="840,1300">0.9821</span></div>
-        <div class="hk"><span>Recall</span><i>#2 (F1 &ge; 0.90)</i></div>
+        <div class="hk"><span>Recall</span><i>#2 of 14*</i></div>
       </div>
       <div class="hero card" data-a="rise" data-t="980,800">
-        <div class="hv"><span class="num" data-count="82" data-ct="980,1300">82</span><small>pages/sec</small></div>
-        <div class="hk"><span>Throughput</span><i>1 CPU core</i></div>
+        <div class="hv"><span class="num" data-count="156.7" data-dec="1" data-ct="980,1300">156.7</span></div>
+        <div class="hk"><span>Pages/sec</span><i>1 CPU core</i></div>
       </div>
     </div>
     <figure class="chart card" data-a="rise" data-t="600,800">
-      <figcaption class="cbar"><span>F1 score, Scrapinghub article extraction benchmark</span>
+      <figcaption class="cbar"><span>Scrapinghub plain-text F1, selected runs</span>
         <span class="legend"><i class="k me"></i>ax0s <i class="k paid"></i>paid <i class="k open"></i>open source</span></figcaption>
       <div class="bars" id="c-f1"></div>
+      <div class="tiles" data-a="rise" data-t="1650,800">
+        <div><b class="num">0.9178</b><span>F1 with links intact</span></div>
+        <div><b class="num">0.4513</b><span>WebMainBench overall, 545 pages</span></div>
+        <div><b class="num">0.8711</b><span>WCXB text F1, 372 test-only pages</span></div>
+      </div>
     </figure>
   </div>
-  <p class="foot" data-a="fade" data-t="1900,800"><b>Method.</b> Markdown links unwrapped to match Scrapinghub plain-text ground truth. Raw Markdown F1: <span class="num">0.9174</span>.</p>
+  <p class="foot" data-a="fade" data-t="1900,800"><b>Method.</b> We unwrapped links for plain-text F1. Neither lead over the archived runs was conclusive. Speed is extraction only. *Recall among entries with F1 ≥ 0.90.</p>
 </section>
 
 <!-- 03 TRACK 2 -->
 <section class="slide s3" data-id="track-2-scraping" aria-label="Track 2, live scraping">
   <header class="top">
-    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 02</b> / WEBCRAWLERAPI LIVE SCRAPING (867 VALID URLS)</div>
-    <div class="repo" data-a="fade" data-t="80,700">7 competitors</div>
+    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 02</b> / WEBCRAWLERAPI · 867 URLS · DEC 10, 2026</div>
+    <div class="repo" data-a="fade" data-t="80,700">7 archived competitors</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">Highest F1 and <em>fastest median.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">#1 on successful reads. <em>#6 counting failures.</em></h2>
   <div class="s3-body">
     <figure class="chart card sc-wrap" data-a="rise" data-t="420,800">
-      <figcaption class="cbar"><span>Markdown F1 against p50 latency</span>
+      <figcaption class="cbar"><span>F1 on successes vs. median time on all URLs</span>
         <span class="legend"><i class="k me"></i>ax0s <i class="k paid"></i>competitors</span></figcaption>
       <div id="c-pareto"></div>
       <div class="sc-table" id="c-pareto-table"></div>
     </figure>
     <aside class="strip">
       <div class="fact card" data-a="rise" data-t="1100,800">
-        <div class="fv"><span class="num" data-count="2.40" data-dec="2" data-ct="1100,1200">2.40</span><small>s p95 (OK)</small></div>
-        <p><span class="num hi">5.7x to 28x</span> lower OK p95 than all 7 competitors (all-867 p50: <span class="num hi">467 ms</span>).</p>
+        <div class="fv"><span class="num" data-count="0.6282" data-dec="4" data-ct="1100,1200">0.6282</span><small>F1 on successes</small></div>
+        <p>Robots on by default. <span class="num hi">#1 of 8</span>, but each scraper returned a different set of pages.</p>
       </div>
       <div class="fact card" data-a="rise" data-t="1300,800">
-        <div class="fv"><span class="num" data-count="3020" data-sep="1" data-ct="1300,1200">3,020</span><small>chars median output</small></div>
-        <p><span class="num hi">24% to 82%</span> smaller. <span class="num hi">94.3%</span> coverage.</p>
+        <div class="fv"><span class="num" data-count="0.4550" data-dec="4" data-ct="1300,1200">0.4550</span><small>F1 on all URLs</small></div>
+        <p><span class="num hi">#6 of 8</span> with failures scored zero. The Dec 21, 2026 rerun scored <span class="num hi">0.4515</span>, also #6.</p>
       </div>
       <div class="fact card warn" data-a="rise" data-t="1500,800">
-        <div class="fv"><span class="num" data-count="651" data-ct="1500,1200">651</span><span class="num dim">/867</span><small>OK without headless Chrome</small></div>
-        <p><span class="num hi">628</span> robots on. Cloud browsers reach <span class="num hi">770 to 839</span>.</p>
+        <div class="fv"><span class="num" data-count="628" data-ct="1500,1200">628</span><span class="num dim">/867</span><small>pages returned</small></div>
+        <p>Fewest pages. The seven archived runs (Sep–Oct 2026) returned <span class="num hi">768 to 839</span>.</p>
       </div>
     </aside>
   </div>
@@ -651,11 +657,11 @@ html.capture body{cursor:none}
 <!-- 04 TRACK 3 -->
 <section class="slide s4" data-id="track-3-search-qa" aria-label="Track 3, search QA">
   <header class="top">
-    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 03</b> / CLORO-DEV SEARCH QA (NOV 2026 RUN, 2,182 QUESTIONS)</div>
+    <div class="kicker" data-a="fade" data-t="80,700"><b>TRACK 03</b> / CLORO-DEV · 2,182 QUESTIONS · DEC 10, 2026</div>
     <div class="repo" data-a="fade" data-t="80,700">11 search APIs</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">Top score on FreshQA. <em>#1 on false premises.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">Tied #1 on FreshQA. <em>#7 overall.</em></h2>
   <div class="s4-body">
     <figure class="chart card" data-a="rise" data-t="550,800">
       <figcaption class="cbar"><span>FreshQA overall, supported <i class="n">358 Qs</i></span><span class="rank">tied #1 of 11</span></figcaption>
@@ -671,20 +677,20 @@ html.capture body{cursor:none}
       </div>
     </figure>
   </div>
-  <p class="foot" data-a="fade" data-t="2000,700"><b>Method.</b> Claude Haiku reader, SUPPORT_PROMPT. huggingface.co and kaggle.com excluded pre-fetch (<span class="num">0</span> leaks). SimpleQA Verified is <span class="num">90.9%</span>, above Brave, You.com, Tavily, Firecrawl, SerpApi.</p>
+  <p class="foot" data-a="fade" data-t="2000,700"><b>Correct and supported.</b> Self-hosted: <span class="num">62.9%</span> overall, <span class="num">90.9%</span> on SimpleQA Verified, just <span class="num">20.8%</span> on FRAMES. Haiku read and graded the answers. Competitor results were regraded in Nov 2026.</p>
 </section>
 
 <!-- 05 RELIABILITY -->
 <section class="slide s5" data-id="reliability" aria-label="Grounding, calibration and tail latency">
   <header class="top">
-    <div class="kicker" data-a="fade" data-t="80,700"><b>RELIABILITY</b> / CALIBRATION AND TAIL LATENCY</div>
-    <div class="repo" data-a="fade" data-t="80,700">cloro-dev Nov 2026 run</div>
+    <div class="kicker" data-a="fade" data-t="80,700"><b>RELIABILITY</b> / SELF-HOSTED SEARCH QA · DEC 10, 2026</div>
+    <div class="repo" data-a="fade" data-t="80,700">vs. Nov 2026 archives</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">Grounded citations. <em>Tight tail latency.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">High precision. <em>659 questions skipped.</em></h2>
   <div class="pillars">
     <article class="pillar card p1" data-a="rise" data-t="650,800">
-      <header><span class="pn">01</span><h3>Citation grounding</h3><span class="rank">#1 of 11</span></header>
+      <header><span class="pn">01</span><h3>Support when correct</h3><span class="rank">#1 of 11</span></header>
       <div class="duo">
         <div class="stat ok">
           <div class="sv"><span class="num" data-count="100.0" data-dec="1" data-ct="800,1300">100.0</span><small>%</small></div>
@@ -708,24 +714,24 @@ html.capture body{cursor:none}
         <div class="stat">
           <div class="sv"><span class="num" data-count="93.0" data-dec="1" data-ct="950,1300">93.0</span><small>%</small></div>
           <div class="gauge"><i data-a="bar" data-t="950,1300" style="--w:0.93"></i></div>
-          <p>Of attempted answers on <span class="num hi">2,182</span> questions. <span class="num hi">84.4%</span> on FRAMES.</p>
+          <p>Correct when attempted. <span class="num hi">1,416/1,523</span> overall, <span class="num hi">84.4%</span> on FRAMES.</p>
         </div>
         <div class="stat">
           <div class="sv"><span class="num" data-count="4.9" data-dec="1" data-ct="1100,1300">4.9</span><small>%</small></div>
           <div class="gauge low"><i data-a="bar" data-t="1100,1300" style="--w:0.049"></i></div>
-          <p>Wrong answers, of all questions. Lowest of any full-excerpt API.</p>
+          <p>Wrong as a share of all questions, including those skipped.</p>
         </div>
       </div>
       <div class="mini">
-        <div class="mini-t">Paired McNemar wins, <span class="num">p &lt; 0.03</span>, across all 3 datasets.</div>
-        <ul class="chips"><li>vs Firecrawl</li><li>vs Tavily</li><li>vs SerpApi</li></ul>
+        <div class="mini-t">How the grader scored all 2,182 questions:</div>
+        <ul class="chips"><li>1,416 correct</li><li>107 wrong</li><li>659 skipped</li></ul>
       </div>
     </article>
     <article class="pillar card p3" data-a="rise" data-t="950,800">
-      <header><span class="pn">03</span><h3>SimpleQA tail latency</h3><span class="rank">Nov 2026 run</span></header>
+      <header><span class="pn">03</span><h3>SimpleQA tail latency</h3><span class="rank">vs. Nov 2026</span></header>
       <div class="stat wide">
         <div class="sv"><span class="num" data-count="2.71" data-dec="2" data-ct="1100,1300">2.71</span><small>s p95</small></div>
-        <p>Lower than <span class="num hi">7 of 10</span> paid APIs.</p>
+        <p><span class="num hi">#4 of 11</span> for p95. Selected results below.</p>
       </div>
       <div class="dots" id="c-p95"></div>
       <div class="stat wide second">
@@ -734,66 +740,66 @@ html.capture body{cursor:none}
       </div>
     </article>
   </div>
-  <p class="foot" data-a="fade" data-t="2000,700"><b>Baseline.</b> Compared to cloro-dev runs/haiku-2026-11. Exa 3.1 shipped Dec 10, 2026 with lower latency claims.</p>
+  <p class="foot" data-a="fade" data-t="2000,700"><b>Source support.</b> Among correct answers, FRAMES ranked last (<span class="num">171/195</span>). Pooled support: <span class="num">96.96%</span>, #5 of 11. Nov 2026 comparisons. Dec 22 rerun: 63.6% correct and supported overall, 20.4% on FRAMES.</p>
 </section>
 
 <!-- 06 ARCHITECTURE -->
 <section class="slide s6 dark" data-id="architecture" aria-label="Architecture and network jail">
   <header class="top">
-    <div class="kicker" data-a="fade" data-t="80,700"><b>ARCHITECTURE</b> / NO LLM, NO BROWSER BY DEFAULT</div>
-    <div class="repo" data-a="fade" data-t="80,700">7 / 7 jail checks</div>
+    <div class="kicker" data-a="fade" data-t="80,700"><b>ARCHITECTURE</b> / NO LLM OR BROWSER BY DEFAULT</div>
+    <div class="repo" data-a="fade" data-t="80,700">Docker Compose</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">Deterministic pipeline <em>inside a network jail.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">A self-hosted gateway <em>inside a network jail.</em></h2>
   <div class="s6-body">
     <div id="c-arch"></div>
     <div class="guards">
       <div class="glist card ok" data-a="rise" data-t="1900,700">
         <div class="gt">Checked at ingress</div>
-        <ul><li>Host and Origin checks stop DNS rebinding</li><li>Local credential leak guard</li></ul>
+        <ul><li>Host and Origin checks</li><li>Local checks for credentials in queries</li></ul>
       </div>
       <div class="glist card no" data-a="rise" data-t="2050,700">
-        <div class="gt">Refused on every hop</div>
-        <ul><li>RFC 1918 private ranges</li><li>Loopback</li><li>Metadata <span class="num">169.254.0.0/16</span></li><li>Tailscale CGNAT <span class="num">100.64.0.0/10</span></li></ul>
+        <div class="gt">Blocked on web fetches</div>
+        <ul><li>RFC 1918 private ranges</li><li>Loopback</li><li>Link-local <span class="num">169.254.0.0/16</span></li><li>Tailscale CGNAT <span class="num">100.64.0.0/10</span></li></ul>
       </div>
     </div>
   </div>
-  <p class="foot credit" data-a="fade" data-t="2100,600"><b>Built on</b> SearXNG, Trafilatura, Scrapling, and Stripe Smokescreen. An orchestration and extraction gateway, not a custom web index.</p>
+  <p class="foot credit" data-a="fade" data-t="2100,600"><b>Routing.</b> SearXNG contacts search engines directly. Page requests go through Smokescreen. Headless Chromium, a model for deep search, and the Keenable backend are optional.</p>
 </section>
 
 <!-- 07 TRADEOFFS -->
 <section class="slide s7" data-id="tradeoffs" aria-label="Honest tradeoffs">
   <header class="top">
-    <div class="kicker warn" data-a="fade" data-t="80,700"><b>TRADEOFFS</b> / WHERE CACHED INDEXES LEAD</div>
+    <div class="kicker warn" data-a="fade" data-t="80,700"><b>TRADEOFFS</b> / AGENT SEARCH · DEC 21–22, 2026</div>
   </header>
   <div class="axis-anchor" data-axis="rule"></div>
-  <h2 class="hl" data-a="words" data-t="220">Where paid APIs <em>still win.</em></h2>
+  <h2 class="hl" data-a="words" data-t="220">Harder questions. <em>The backend matters.</em></h2>
   <div class="grid4">
     <article class="cell card" data-a="rise" data-t="650,800">
       <div class="rule" data-a="rule" data-t="650,1000"></div>
-      <header><span class="pn">01</span><h3>Single-shot multi-hop FRAMES</h3></header>
-      <div class="vs"><div class="a"><span class="num" data-count="20.8" data-dec="1" data-ct="800,1100">20.8</span><small>%</small><em>ax0s</em></div><div class="b"><span class="num">30.8% to 73.7%</span><em>cached indexes</em></div></div>
-      <p>Cloro, Exa, Perplexity, Parallel, and Keenable lead. Combined score <span class="num hi">62.9%</span>, <span class="num hi">0.5</span> pts behind Brave (<span class="num">$5/1k</span>).</p>
+      <header><span class="pn">01</span><h3>Same 150 questions, different backends</h3></header>
+      <div class="vs"><div class="a"><span class="num" data-count="40.0" data-dec="1" data-ct="800,1100">40.0</span><small>%</small><em>self-hosted</em></div><div class="b"><span class="num">71.8%</span><em>with Keenable</em></div></div>
+      <p>Correct and supported on a fixed sample. Self-hosted on Dec 21, optional third-party search on Dec 22. The builds also differed.</p>
     </article>
     <article class="cell card" data-a="rise" data-t="800,800">
       <div class="rule" data-a="rule" data-t="800,1000"></div>
-      <header><span class="pn">02</span><h3>Top-5 SimpleQA and sub-second p50</h3></header>
+      <header><span class="pn">02</span><h3>With Keenable, all 948 questions · Dec 22</h3></header>
       <div class="vs two">
-        <div class="a"><span class="num" data-count="90.9" data-dec="1" data-ct="950,1100">90.9</span><small>%</small><em>SimpleQA</em></div><div class="b"><span class="num">94.1% to 95.5%</span><em>top cached indexes</em></div>
-        <div class="a"><span class="num" data-count="1.60" data-dec="2" data-ct="1050,1100">1.60</span><small>s</small><em>overall p50</em></div><div class="b"><span class="num">0.27 s to 1.21 s</span><em>cached indexes</em></div>
+        <div class="a"><span class="num" data-count="67.8" data-dec="1" data-ct="950,1100">67.8</span><small>%</small><em>correct + supported</em></div><div class="b"><span class="num">67.3%</span><em>direct API</em></div>
+        <div class="a"><span class="num" data-count="71.8" data-dec="1" data-ct="1050,1100">71.8</span><small>%</small><em>correct</em></div><div class="b"><span class="num">70.8%</span><em>direct API</em></div>
       </div>
     </article>
     <article class="cell card" data-a="rise" data-t="950,800">
       <div class="rule" data-a="rule" data-t="950,1000"></div>
-      <header><span class="pn">03</span><h3>JS-heavy pages and hardened WAFs</h3></header>
-      <div class="vs"><div class="a"><span class="num" data-count="651" data-ct="1100,1100">651</span><span class="num dim">/867</span><em>OK, no Chrome</em></div><div class="b"><span class="num">770 to 839</span><em>cloud browsers</em></div></div>
-      <p><span class="num hi">628</span> with robots on. On 637 shared URLs, WebCrawlerAPI leads by <span class="num hi">+0.017</span> F1 at <span class="num hi">16.7x</span> slower p50. Crawl4AI render profile is optional.</p>
+      <header><span class="pn">03</span><h3>Correct and supported with Keenable · Dec 22</h3></header>
+      <div class="vs"><div class="a"><span class="num" data-count="62.5" data-dec="1" data-ct="1100,1100">62.5</span><small>%</small><em>BrowseComp</em></div><div class="b"><span class="num">74.3%</span><em>DeepSearchQA</em></div></div>
+      <p>FRAMES scored <span class="num hi">66.4%</span>. DeepSearchQA gives partial credit using F1, so the overall scores include partial answers.</p>
     </article>
     <article class="cell card" data-a="rise" data-t="1100,800">
       <div class="rule" data-a="rule" data-t="1100,1000"></div>
-      <header><span class="pn">04</span><h3>High-QPS scale and untested suites</h3></header>
-      <ul class="chips open"><li>BrowseComp</li><li>DeepSearchQA</li><li class="lbl">not yet benchmarked</li></ul>
-      <p>Single-IP metasearch hits rate limits at high QPS.</p>
+      <header><span class="pn">04</span><h3>No measurable gain over Keenable alone</h3></header>
+      <ul class="chips open"><li>Haiku 5.5</li><li>Up to 10 searches</li><li class="lbl">No page reads</li></ul>
+      <p>On Dec 22, the gateway and direct API took turns answering the same questions. The small score gaps could be noise.</p>
     </article>
   </div>
 </section>
@@ -815,7 +821,7 @@ html.capture body{cursor:none}
 </svg></div></div>
   <div class="axis-anchor" data-axis="rule"></div>
   <div class="corner tl" data-a="fade" data-t="300,900">ax0s-web-retrieval</div>
-  <div class="corner tr" data-a="fade" data-t="300,900">MIT License</div>
+  <div class="corner tr" data-a="fade" data-t="300,900">MIT gateway</div>
   <div class="wm-wrap">
     <div class="wm" data-a="wm" data-t="150,1300"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1259 255" fill="none" role="img" aria-label="Ax0s">
 
@@ -842,7 +848,7 @@ html.capture body{cursor:none}
     <span>github.com/chrisblaschke/ax0s-web-retrieval</span>
     <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 L9.5 2.5 M4 2.5 H9.5 V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </a>
-  <p class="verify" data-a="fade" data-t="2000,700"><span><b class="num">985</b> unit tests.</span> <span><b class="num">7/7</b> network jail checks.</span> <span>All <b class="num">3</b> benchmark scripts and raw JSONLs committed.</span></p>
+  <p class="verify" data-a="fade" data-t="2000,700"><span><a href="https://github.com/chrisblaschke/ax0s-web-retrieval/blob/main/VALIDATION.md" target="_blank" rel="noopener">Test results</a></span> <span><a href="https://github.com/chrisblaschke/ax0s-web-retrieval/blob/main/README.md#testing-and-verification" target="_blank" rel="noopener">Run the checks</a></span> <span><a href="https://github.com/chrisblaschke/ax0s-web-retrieval/blob/main/benchmarks/README.md" target="_blank" rel="noopener">Benchmarks and saved scores</a></span></p>
 </section>
 
 </main>
@@ -914,36 +920,33 @@ const F1 = {
   min: 0.93, max: 0.98, dec: 4, ticks: [0.93, 0.94, 0.95, 0.96, 0.97, 0.98], tl: v => v.toFixed(2),
   brk: true, rng: 'Axis starts at 0.93', d0: 900, step: 95, dur: 1000,
   rows: [
-    { n: 'ax0s-web-retrieval', tag: '$0', v: 0.9713, k: 'me', b: '#1' },
-    { n: 'AutoExtract', tag: 'paid ML', v: 0.9700, k: 'paid' },
-    { n: 'rs_trafilatura', tag: 'Rust', v: 0.9700 },
-    { n: 'go_trafilatura', tag: 'Go', v: 0.9597 },
-    { n: 'trafilatura', tag: 'Python', v: 0.9575 },
-    { n: 'Diffbot', tag: 'paid API', v: 0.9509, k: 'paid' },
-    { n: 'newspaper4k', v: 0.9487 },
-    { n: 'Readability.js', v: 0.9467 },
+    { n: 'ax0s-web-retrieval', v: 0.9715, k: 'me', b: '#1' },
+    { n: 'AutoExtract', tag: 'archived', v: 0.9700, k: 'paid' },
+    { n: 'rs_trafilatura', tag: 'archived', v: 0.9700 },
+    { n: 'Trafilatura', tag: 'no comments', v: 0.9598 },
+    { n: 'Trafilatura', tag: 'defaults', v: 0.9525 },
   ],
 };
 const PCT = { min: 40, max: 85, dec: 1, suffix: '%', ticks: [40, 50, 60, 70, 80], tl: v => v + '%', brk: true, rng: 'Axis 40% to 85%' };
 const FRESH = {
   ...PCT, d0: 800, step: 70, dur: 1000,
   rows: [
-    { n: 'ax0s-web-retrieval', tag: '$0', v: 81.8, k: 'me', b: 'tied #1' },
-    { n: 'Exa', tag: '$7/1k', v: 81.8, k: 'paid' },
+    { n: 'ax0s-web-retrieval', v: 81.8, k: 'me', b: 'tied #1' },
+    { n: 'Exa', v: 81.8, k: 'paid' },
     { n: 'Cloro', v: 79.9, k: 'paid' },
-    { n: 'Brave', tag: '$5/1k', v: 79.6, k: 'paid' },
+    { n: 'Brave', v: 79.6, k: 'paid' },
     { n: 'Perplexity', v: 79.1, k: 'paid' },
-    { n: 'You.com', tag: '$5/1k', v: 78.5, k: 'paid' },
+    { n: 'You.com', v: 78.5, k: 'paid' },
     { n: 'Parallel', v: 77.7, k: 'paid' },
-    { n: 'Keenable', tag: '$4/1k', v: 74.3, k: 'paid' },
-    { n: 'Tavily', tag: '$5/1k', v: 71.2, k: 'paid' },
-    { n: 'Firecrawl', tag: '$3.49/1k', v: 67.0, k: 'paid' },
+    { n: 'Keenable', v: 74.3, k: 'paid' },
+    { n: 'Tavily', v: 71.2, k: 'paid' },
+    { n: 'Firecrawl', v: 67.0, k: 'paid' },
   ],
 };
 const FALSEP = {
   ...PCT, d0: 950, step: 85, dur: 1000,
   rows: [
-    { n: 'ax0s-web-retrieval', tag: '$0', v: 74.6, k: 'me', b: '#1' },
+    { n: 'ax0s-web-retrieval', v: 74.6, k: 'me', b: '#1' },
     { n: 'Exa', v: 71.2, k: 'paid' },
     { n: 'Brave & You.com', v: 66.1, k: 'paid' },
     { n: 'Cloro', v: 65.3, k: 'paid' },
@@ -969,7 +972,6 @@ const P95 = {
     { n: 'ax0s', v: 2.71, k: 'me' },
     { n: 'Exa', v: 2.86, k: 'paid' },
     { n: 'Firecrawl', v: 3.16, k: 'paid' },
-    { n: 'Keenable', v: 3.39, k: 'paid' },
     { n: 'Tavily', v: 3.47, k: 'paid' },
     { n: 'Parallel', v: 4.08, k: 'paid' },
     { n: 'SerpApi', v: 35.5, dec: 1, k: 'paid' },
@@ -988,7 +990,7 @@ const SC = {
     { id: 'wc', n: 'WebCrawlerAPI (Chrome)', n2: 'WebCrawlerAPI', ms: 8295, f: 0.6218, w: ['b', 'end'], p: ['a', 'end'] },
     { id: 'cb', n: 'Crawlbase', ms: 9841, f: 0.4646, w: ['b', 'end'], p: ['b', 'end'] },
     { id: 'on', n: 'ax0s (robots on)', ms: 727, f: 0.6282, k: 'me ring', w: ['b', 'start'], p: ['b', 'start'] },
-    { id: 'off', n: 'ax0s (robots off)', ms: 467, f: 0.6290, k: 'me', w: ['a', 'start'], p: ['a', 'start'], call: '#1 F1, #1 p50, $0' },
+    { id: 'off', n: 'ax0s (robots off)', ms: 467, f: 0.6290, k: 'me', w: ['a', 'start'], p: ['a', 'start'], call: 'Fastest median' },
   ],
 };
 const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -1035,7 +1037,7 @@ function buildPareto(el, tbl, portrait) {
   const Y = f => D.t + ph * (1 - (f - SC.y0) / (SC.y1 - SC.y0));
   const R = n => +n.toFixed(2);
   el.innerHTML = '';
-  const svg = svgEl('svg', { viewBox: `0 0 ${D.W} ${D.H}`, class: 'sc', role: 'img', 'aria-label': 'Scatter chart of p50 latency against Markdown F1 for eight scrapers, ax0s shown with robots on and off' }, el);
+  const svg = svgEl('svg', { viewBox: `0 0 ${D.W} ${D.H}`, class: 'sc', role: 'img', 'aria-label': 'Scatter chart of all-URL p50 latency against successful-read Markdown F1 for eight scrapers, ax0s shown with robots on and off' }, el);
 
   // axes
   const ax = svgEl('g', { class: 'ax', 'data-a': 'fade', 'data-t': '500,800' }, svg);
@@ -1052,15 +1054,15 @@ function buildPareto(el, tbl, portrait) {
     svgEl('text', { x: D.l - (portrait ? 5 : 12), y: y + (portrait ? 3 : 4.5), 'text-anchor': 'end' }, ax).textContent = v.toFixed(portrait ? 1 : 2);
   });
   svgEl('line', { x1: D.l, x2: D.l + pw, y1: D.t + ph, y2: D.t + ph, class: 'frame' }, ax);
-  svgEl('text', { x: D.l + pw, y: D.t + ph + (portrait ? 23 : 44), 'text-anchor': 'end', class: 'axt' }, ax).textContent = 'P50 LATENCY, LOG SCALE';
-  svgEl('text', { x: portrait ? D.l + pw : 24, y: portrait ? 16 : 34, 'text-anchor': portrait ? 'end' : 'start', class: 'axt' }, ax).textContent = 'MARKDOWN F1, HIGHER IS BETTER';
+  svgEl('text', { x: D.l + pw, y: D.t + ph + (portrait ? 23 : 44), 'text-anchor': 'end', class: 'axt' }, ax).textContent = 'ALL-URL P50, LOG SCALE';
+  svgEl('text', { x: portrait ? D.l + pw : 24, y: portrait ? 16 : 34, 'text-anchor': portrait ? 'end' : 'start', class: 'axt' }, ax).textContent = 'F1 ON SUCCESSFUL READS';
 
   // dominated region and frontier corner, anchored on the robots-off point
   const lead = SC.pts.find(p => p.id === 'off');
   const lx = R(X(lead.ms)), ly = R(Y(lead.f));
   svgEl('rect', { x: lx, y: ly, width: R(D.l + pw - lx), height: R(D.t + ph - ly), class: 'dom', 'data-a': 'fade', 'data-t': '1700,900' }, svg);
   svgEl('path', { d: `M${R(D.l + pw)} ${ly} L${lx} ${ly} L${lx} ${R(D.t + ph)}`, pathLength: 1, class: 'fr', 'data-a': 'fade', 'data-t': '1600,900' }, svg);
-  svgEl('text', { x: lx + (portrait ? 6 : 14), y: D.t + ph - (portrait ? 6 : 14), class: 'domt', 'data-a': 'fade', 'data-t': '1900,800' }, svg).textContent = 'SLOWER AND LOWER F1 THAN AX0S';
+  svgEl('text', { x: lx + (portrait ? 6 : 14), y: D.t + ph - (portrait ? 6 : 14), class: 'domt', 'data-a': 'fade', 'data-t': '1900,800' }, svg).textContent = 'SLOWER, LOWER F1 ON SUCCESSES';
 
   // points
   const order = [...SC.pts].filter(p => !p.k).sort((a, b) => a.ms - b.ms).map(p => p.id);
@@ -1110,7 +1112,7 @@ function buildArch(el, portrait) {
   el.innerHTML = '';
   archPulses = [];
   const V = portrait ? { W: 350, H: 436 } : { W: 1680, H: 560 };
-  const svg = svgEl('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'ar', role: 'img', 'aria-label': 'Architecture: agent to gate to app inside a network jail, with Stripe Smokescreen as the only egress' }, el);
+  const svg = svgEl('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'ar', role: 'img', 'aria-label': 'Architecture: agent to gate to app inside a network jail, with Smokescreen for web fetches and SearXNG for direct metasearch' }, el);
   const R = n => +n.toFixed(2);
   const wires = {};
   const wire = (id, d, t, cls = '') => { wires[id] = svgEl('path', { d, pathLength: 1, class: 'wire ' + cls, 'data-a': 'draw', 'data-e': 'io', 'data-t': t }, svg); };
@@ -1159,9 +1161,9 @@ function buildArch(el, portrait) {
     node({ x: 0, y: ay - 44, w: 140, h: 88, title: 'AI agent', t: '450,700' });
     node({ x: 280, y: ay - 44, w: 210, h: 88, title: 'Gate', sub: 'socat 127.0.0.1:8890', t: '650,700' });
     node({ x: 575, y: ay - 44, w: 210, h: 88, title: 'App', sub: 'FastAPI + FastMCP', t: '850,700', cls: 'hot' });
-    node({ x: 880, y: 56, w: 300, h: 152, kick: 'A / SEARCH', lines: ['SearXNG metasearch', 'Wikipedia 2-hop infobox', 'RRF fusion'], t: '1250,700' });
+    node({ x: 880, y: 56, w: 300, h: 152, kick: 'A / SEARCH', lines: ['SearXNG metasearch', 'Wikipedia, OpenAlex', 'Crossref, NIH PMC'], t: '1250,700' });
     node({ x: 880, y: 328, w: 300, h: 152, kick: 'B / READ AND EXTRACT', lines: ['Trafilatura', 'Scrapling', 'BM25 passage focus'], t: '1350,700' });
-    node({ x: 1200, y: ay - 44, w: 230, h: 88, title: 'Stripe Smokescreen', sub: 'sole egress', t: '1500,700', cls: 'hot' });
+    node({ x: 1200, y: ay - 44, w: 230, h: 88, title: 'Stripe Smokescreen', sub: 'web proxy', t: '1500,700', cls: 'hot' });
     const pub = svgEl('g', { class: 'pub', 'data-a': 'fade', 'data-t': '1900,700' }, svg);
     svgEl('circle', { cx: 1542, cy: ay, r: 10, class: 'ring' }, pub);
     svgEl('path', { d: `M1532 ${ay} H1552 M1542 ${ay - 10} C1536 ${ay - 4} 1536 ${ay + 4} 1542 ${ay + 10} C1548 ${ay + 4} 1548 ${ay - 4} 1542 ${ay - 10}`, class: 'ring' }, pub);
@@ -1185,9 +1187,9 @@ function buildArch(el, portrait) {
     node({ x: 115, y: 0, w: 120, h: 34, title: 'AI agent', t: '450,700' });
     node({ x: 85, y: 66, w: 180, h: 46, title: 'Gate', sub: 'socat 127.0.0.1:8890', t: '650,700' });
     node({ x: 85, y: 156, w: 180, h: 46, title: 'App', sub: 'FastAPI + FastMCP', t: '850,700', cls: 'hot' });
-    node({ x: 8, y: 222, w: 152, h: 92, kick: 'A / SEARCH', lines: ['SearXNG metasearch', 'Wikipedia 2-hop infobox', 'RRF fusion'], t: '1250,700' });
+    node({ x: 8, y: 222, w: 152, h: 92, kick: 'A / SEARCH', lines: ['SearXNG metasearch', 'Wikipedia, OpenAlex', 'Crossref, NIH PMC'], t: '1250,700' });
     node({ x: 190, y: 222, w: 152, h: 92, kick: 'B / READ AND EXTRACT', lines: ['Trafilatura', 'Scrapling', 'BM25 passage focus'], t: '1350,700' });
-    node({ x: 75, y: 344, w: 200, h: 46, title: 'Stripe Smokescreen', sub: 'sole egress', t: '1500,700', cls: 'hot' });
+    node({ x: 75, y: 344, w: 200, h: 46, title: 'Stripe Smokescreen', sub: 'web proxy', t: '1500,700', cls: 'hot' });
     const pub = svgEl('g', { class: 'pub', 'data-a': 'fade', 'data-t': '1900,700' }, svg);
     svgEl('circle', { cx: axm, cy: 424, r: 7, class: 'ring' }, pub);
     svgEl('path', { d: `M${axm - 7} 424 H${axm + 7} M${axm} 417 C${axm - 4} 421 ${axm - 4} 427 ${axm} 431 C${axm + 4} 427 ${axm + 4} 421 ${axm} 417`, class: 'ring' }, pub);
