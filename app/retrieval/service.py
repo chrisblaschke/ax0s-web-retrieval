@@ -38,15 +38,13 @@ from .service_common import (
     QUOTED_PHRASE_RE, QUESTION_START, DIRECT_FILE_EXT, _is_direct_file_site_target,
     _is_structured_doc, _phrase_text, _quoted_phrases, _phrase_hits, _can_append_wiki, _can_excerpt,
     _normalize_exclude_domains, check_length, _EMBEDDED_HTTP_RE, _WAYBACK_PATH_RE, _PROXY_URL_PARAMS,
-    _unwrap_proxy_urls, _domain_excluded, _excluded_source, NOTICE, MODES, DEPTHS, BACKENDS, RENDER, FORMATS, RAW_CACHE_MAX,
+    _unwrap_proxy_urls, _domain_excluded, _excluded_source, NOTICE, MODES, BACKENDS, RENDER, FORMATS, RAW_CACHE_MAX,
     REFUSAL, BROWSER_HINT, SECRET, SourcePolicy, now_iso, ms, BadRequest, Failure,
 )
 from .service_fusion import FusionMixin, wiki_hygiene
 from .search_focus import SearchFocus
 from .service_stream import StreamingMixin
 from .service_read import ReadMixin, _compact_urls
-from .llm import LLM
-from .service_deep import DeepMixin
 from .service_excerpts import ExcerptMixin
 
 
@@ -103,7 +101,7 @@ def code_version() -> str:
     return h.hexdigest()[:12]
 
 
-class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
+class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin):
     _search_cache_key = staticmethod(_search_cache_key)
 
     async def _shared(self, key, run):
@@ -148,7 +146,6 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
         self.searxng = SearXNG(s, self.internal)
         self.keenable = KeenableSearch(s, self.cache)
         self.ddgs = DDGSearch(s)
-        self.llm = LLM(s)
         self.documents = Documents()
         self.renderer = Chrome(s, self.internal, self.fetcher) if s.browser_url else None
         self.recent: deque[dict] = deque(maxlen=500)
@@ -157,7 +154,6 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
 
     async def close(self):
         await self.keenable.close()
-        await self.llm.close()
         await self.searxng.close()
         await self.fetcher.close()
         await self.internal.aclose()
@@ -258,7 +254,6 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
             "tools": {k[5:]: v for k, v in self.counts.items() if k.startswith("tool.")},
             "backends": backends,
             "keenable_requests": self.keenable.request_stats(),
-            "llm": dict(self.llm.stats),
             "cache": self.cache.stats(),
             "http": {"requests": self.fetcher.requests, "retries": self.fetcher.retries, "pending": self.fetcher.pending,
                      "hosts_tracked": len(self.fetcher.host_next)},
@@ -275,7 +270,7 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
                      excerpts: bool = False, excerpt_chars: int | None = None,
                      exclude_domains: list[str] | None = None, include_domains: list[str] | None = None,
                      start_date: str | None = None, end_date: str | None = None,
-                     fuse: bool = False, compact: bool = False, depth: str = "standard",
+                     fuse: bool = False, compact: bool = False,
                      fresh: bool = False, client: str = "?") -> dict:
         start = time.monotonic()
         if mode not in MODES:
@@ -295,9 +290,6 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
         explicit_cap = excerpts and excerpt_chars is not None
         excerpt_chars = 2200 if excerpt_chars is None else max(500, min(int(excerpt_chars), 12000))
         obj = (objective or "").strip() or None
-        if depth not in DEPTHS:
-            raise BadRequest(f"depth must be one of {DEPTHS}")
-        deep = depth == "deep" and self.llm.enabled and mode == "general" and not fuse
         policy = SourcePolicy.parse(include_domains, exclude_domains, start_date, end_date, time_range)
         excluded = policy.domains
         CALL_SENT.set([0])  # this request's own context, shared by its queries
@@ -308,9 +300,7 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
                     ("fused", tuple(queries), *options), lambda: self._search_fused(queries, *options)))]
             else:
                 out = await asyncio.gather(*(
-                    self._or_failed(q, self._deep_one(q, max_results, time_range, region, backend, fresh, excerpt_chars, policy, obj)
-                                    if deep and SiteScope.parse(q) is None and not SECRET.search(f"{q} {obj or ''}") else
-                                    self._search_one(q, mode, max_results, time_range, region, backend, fresh, excerpts,
+                    self._or_failed(q, self._search_one(q, mode, max_results, time_range, region, backend, fresh, excerpts,
                                                      excerpt_chars, policy, obj))
                     for q in queries
                 ))
@@ -365,17 +355,6 @@ class Service(ReadMixin, ExcerptMixin, FusionMixin, StreamingMixin, DeepMixin):
             log.exception("search failed")
             return {"query": query, "outcome": "failed", "results": [], "route": [], "cached": False,
                     "error": {"kind": "internal_error", "message": f"{type(e).__name__}: {str(e)[:160]}"}}
-
-    async def _deep_one(self, query, max_results, time_range, region, backend, fresh, chars, policy, objective) -> dict:
-        key = f"deep:{max_results}:" + self._search_cache_key(query, "general", time_range, region, backend, True, chars, objective, policy,
-                                               settings=self.s, max_results=max_results)
-
-        def run():
-            return self._search_deep(query, max_results, time_range, region, backend, fresh, chars, policy, objective)
-
-        res = await self._shared(("search", key, fresh), lambda: self._cached_search(key, False, fresh, run))
-        res["query"] = query
-        return res
 
     async def _search_one(self, query, mode, max_results, time_range, region, backend, fresh,
                           excerpts: bool = False, excerpt_chars: int = 2500,

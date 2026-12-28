@@ -24,7 +24,6 @@ svc: Service | None = None
 ALLOWED_HOSTS = {h.strip().lower() for h in os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,web-retrieval").split(",") if h.strip()}
 
 Mode = Literal["general", "news"]
-Depth = Literal["standard", "deep"]
 Render = Literal["auto", "never", "always"]
 Format = Literal["auto", "article", "page"]
 Backend = Literal["auto", "searxng", "ddgs"]
@@ -73,7 +72,6 @@ async def web_search(
     end_date: Annotated[str | None, Field(description="inclusive; same rules as start_date")] = None,
     exclude_domains: Annotated[list[str] | None, Field(description="hosts and subdomains; overrides inclusion")] = None,
     fuse: Annotated[bool, Field(description="merge and deduplicate across queries before excerpts")] = False,
-    depth: Annotated[Depth, Field(description="deep: a model plans extra searches and picks results; slower, for hard questions")] = "standard",
     fresh: Annotated[bool, Field(description="skip cache (15m; news 5m)")] = False,
     compact: Annotated[bool, Field(description="omit duplicate URLs and snippets already present in excerpts")] = False,
     max_total_chars: Budget = None,
@@ -84,7 +82,7 @@ async def web_search(
                                   region=region, backend=backend, objective=objective, excerpts=excerpts,
                                   excerpt_chars=excerpt_chars, exclude_domains=exclude_domains,
                                   include_domains=include_domains, start_date=start_date, end_date=end_date,
-                                  fuse=fuse, depth=depth, fresh=fresh, compact=compact, client="mcp")
+                                  fuse=fuse, fresh=fresh, compact=compact, client="mcp")
     return bounded(data, max_total_chars, objective)
 
 
@@ -259,7 +257,6 @@ class SearchIn(ToolIn):
     start_date: str | None = None
     end_date: str | None = None
     fuse: bool = False
-    depth: Depth = "standard"
     fresh: bool = False
     compact: bool = False
 

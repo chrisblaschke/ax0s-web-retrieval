@@ -250,7 +250,7 @@ Small paired runs used to choose changes, not benchmark results to quote. The ag
 | BrowseComp, 14 questions correct | not run | 11 | 11 |
 | Omniscience questions, 45 correct | not run | 35 (37 with an `objective`) | 40 (always with one) |
 
-The DeepSearchQA gain has a 95% interval of -1.1 to +10.6 points, so it is likely but not proven. The deep search model was Muse Glimmer 1.5 30B, run locally. Deep searches made about twice as many provider requests and took 2 to 3 times as long, which is why `standard` stays the default. None of this is a run by Artificial Analysis, whose grader and question sample can score differently.
+The DeepSearchQA gain has a 95% interval of -1.1 to +10.6 points, so it is likely but not proven. The deep search model was Muse Glimmer 1.5 30B, run locally. Deep searches made about twice as many provider requests and took 2 to 3 times as long, which is why `standard` was the default. `depth: deep` was removed on Dec 28, 2026: in a later test, agents found no more answers with it than by searching again themselves. None of this is a run by Artificial Analysis, whose grader and question sample can score differently.
 
 ## Agent track: up to 10 searches per question (Dec 22, 2026, commit `61ceb85`)
 

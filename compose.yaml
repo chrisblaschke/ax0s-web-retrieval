@@ -30,7 +30,6 @@ networks:
 
 volumes:
   data: {}
-  model: {}
 
 services:
   gate:
@@ -52,7 +51,7 @@ services:
     read_only: true
     tmpfs: ["/tmp:size=256m"]
     networks: [jail]
-    volumes: ["data:/data", "model:/model:ro"]
+    volumes: ["data:/data"]
     environment:
       SEARXNG_URL: http://searxng:8080
       SEARXNG_TEXT_ENGINES: ${SEARXNG_TEXT_ENGINES:-duckduckgo web,yandex,yahoo}
@@ -70,11 +69,6 @@ services:
       KEENABLE_HEDGE_ENABLED: ${KEENABLE_HEDGE_ENABLED:-true}
       KEENABLE_RESCUE_ENABLED: ${KEENABLE_RESCUE_ENABLED:-true}
       FUSED_BRANCH_RESERVE: ${FUSED_BRANCH_RESERVE:-false}
-      LLM_BASE_URL: ${LLM_BASE_URL:-}
-      LLM_MODEL: ${LLM_MODEL:-}
-      LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_PROXY: ${LLM_PROXY:-}
-      LLM_SOCKET: ${LLM_SOCKET:-}
       EGRESS_PROXY: http://smokescreen:4750
       DATA_DIR: /data
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,web-retrieval}
@@ -114,18 +108,6 @@ services:
       timeout: 5s
       retries: 3
     mem_limit: 1g
-
-  # Optional `model` profile: hands a model server on this host to the app as a Unix socket.
-  model:
-    <<: *defaults
-    profiles: [model]
-    image: alpine/socat:1.8.1.3@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
-    command: ["UNIX-LISTEN:/model/llm.sock,fork,unlink-early,mode=666", "TCP:127.0.0.1:${MODEL_PORT:-11434}"]
-    cap_drop: [ALL]
-    read_only: true
-    network_mode: host
-    volumes: ["model:/model"]
-    mem_limit: 64m
 
   chrome:
     <<: *defaults

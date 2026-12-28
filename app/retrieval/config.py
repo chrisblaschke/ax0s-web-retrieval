@@ -52,16 +52,6 @@ class Settings:
     keenable_mode: str = "auto"  # auto (single-hop questions -> realtime + pro escalation; keyword/agent/multi-hop -> pro) | pro | realtime
     keenable_hedge_enabled: bool = True  # race slow keyed Pro against realtime
     keenable_rescue_enabled: bool = True  # query variants and automatic Pro escalation
-    # Optional model for depth=deep searches: plans extra queries, names likely pages, orders results.
-    # Any OpenAI-compatible endpoint, local or cloud. Empty = depth=deep behaves like a normal search.
-    llm_base_url: str = ""
-    llm_model: str = ""
-    llm_api_key: str = ""
-    llm_proxy: str = ""  # set to the egress proxy for a public endpoint
-    llm_socket: str = ""  # or the Unix socket of a model on the host (compose profile `model`)
-    llm_concurrency: int = 4
-    llm_plan_effort: str = "low"
-    llm_judge_effort: str = "none"
     fused_branch_reserve: bool = False  # opt-in: reserve speculative reads for slower subqueries
     fetch_concurrency: int = 24
     host_concurrency: int = 1  # simultaneous requests to one host

@@ -728,8 +728,8 @@ class KeenableSearch:
         if visible_results is None:
             visible_results = 10
         vis_n = min(visible_results or max_results, max_results)
-        # One request costs the same for 1 or 50 rows. Deep searches ask for a large pool.
-        req_n = min(int(max_results), 50) if max_results > 20 else 15 if eff_mode == "pro" else max(10, min(int(max_results) + 2, 15))
+        # One request costs the same for 1 or 15 rows.
+        req_n = 15 if eff_mode == "pro" else max(10, min(int(max_results) + 2, 15))
         # Cards are pages Keenable writes itself with AI. Some expire within a day, and some answer public benchmark
         # questions. Ordinary web pages take their place.
         payload: dict = {"query": query, "mode": eff_mode, "max_results": req_n, "disable_cards": True}
